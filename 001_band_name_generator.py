@@ -1,0 +1,7 @@
+# Day 1 Exercise: Band name generator with two inputs (city and pet)
+print("***************************************")
+print("* Welcome to the Band Name Generator! *")
+print("***************************************\n")
+city = input("What's the name of the city you grew up in? \n")
+pet = input("What's your pet's name? \n")
+print("Your band name could be: " + city + " " + pet)
