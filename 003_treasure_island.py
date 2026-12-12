@@ -28,21 +28,21 @@ print('''
 ''')
       
 # The game
-cross_road = input("You're at a a cross road. Will you move 'left' or 'right'? ")
-if cross_road == "left" or cross_road == "Left":
+cross_road = input("You're at a a cross road. Will you move 'left' or 'right'? ").lower()
+if cross_road == "left":
     print("Oh no, there was a trap! GAME OVER!")
-elif cross_road == "right" or cross_road == "Right":
-    print("Super!")
-    river = input("You're now at a river. Will you 'swim' or 'wait' for the boat? ")
-    if river == "swim" or river == "Swim":
+elif cross_road == "right":
+    river = input("You're now at a river. Will you 'swim' or 'wait' for the boat? ").lower()
+    if river == "swim":
         print("Piranhas! GAME OVER!")
-    elif river == "wait" or river == "Wait":
-        treasure = input("Congratulations! Just one step to go. There are three doors. Do you want to open the 'blue', 'green' or 'yellow' door? ")
-        if treasure == "blue" or treasure == "Blue":
+    elif river == "wait":
+        treasure = input("Congratulations! Just one step to go. There are three doors. " \
+        "Do you want to open the 'blue', 'green' or 'yellow' door? ").lower()
+        if treasure == "blue":
             print("Booby-trap! GAME OVER!")
-        elif treasure == "green" or treasure == "Green":
+        elif treasure == "green":
             print("Oh no, a bear! GAME OVER!")
-        elif treasure == "yellow" or treasure == "Yellow":
+        elif treasure == "yellow":
             print("Super! There is the treasure! You found it!")
         else:
             print("This is not an option. GAME OVER!")
