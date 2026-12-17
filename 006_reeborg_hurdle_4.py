@@ -7,7 +7,7 @@
 def turn_right():
     for i in range(3):
         turn_left()
-
+        
 def get_up():
     turn_left()
     move()
@@ -15,9 +15,10 @@ def get_up():
         
 def get_over():
     steps = 0
-    while wall_in_front():
-        get_up()
+    while wall_on_right():
+        move()
         steps += 1
+    turn_right()
     move()
     turn_right()
     if steps > 0:
@@ -29,6 +30,7 @@ def get_over():
         
 while not at_goal():
     if wall_in_front() == True:
+        turn_left()
         get_over()
     else:
         move()
