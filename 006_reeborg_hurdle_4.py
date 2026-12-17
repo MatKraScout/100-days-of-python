@@ -8,11 +8,6 @@ def turn_right():
     for i in range(3):
         turn_left()
         
-def get_up():
-    turn_left()
-    move()
-    turn_right()
-        
 def get_over():
     steps = 0
     while wall_on_right():
