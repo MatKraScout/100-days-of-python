@@ -1,34 +1,12 @@
 # IMPORT
 import random
-from hangman_ascii import stages, logo
+from hangman_ascii import word_list, stages, logo
 
 # VARIABLES
-wizarding_world_hangman = [
-    "Expelliarmus",
-    "Hogwarts",
-    "Patronus",
-    "Quidditch",
-    "Butterbier",
-    "Alohomora",
-    "Dementor",
-    "Hippogreif",
-    "Zauberstab",
-    "Winkelgasse",
-    "Horkrux",
-    "Irrwicht",
-    "Niffler",
-    "Portschlüssel",
-    "Auroren",
-    "Voldemort",
-    "Askaban",
-    "Denkarium",
-    "Gryffindor",
-    "Flohpulver"
-]
-
 hearts = ["❤️"] * 6
 skull = "💀"
 lifes = len(hearts)
+false_trys = []
 
 # LOGO
 print("Welcome to the Wizarding World Hangman!")
@@ -36,15 +14,19 @@ print(logo)
 
 # WORD SELECTION
 
-random_word = random.choice(wizarding_world_hangman)
+random_word = random.choice(word_list)
 selected_word = list(random_word.upper())
 hidden_word = ["_"] * len(selected_word)
 
 # LETTER INPUT & CHECKING
 
 while lifes > 0 and "_" in hidden_word:
+    print(stages[lifes])
     print("\n" + " ".join(hidden_word))
     print(" ".join(hearts))
+    if len(false_trys) > 0:
+        print(f"Fehlversuche: {', '.join(false_trys)}")
+
     letter = input("Guess a letter: ").upper()
 
     for i in range(len(selected_word)):
@@ -54,7 +36,7 @@ while lifes > 0 and "_" in hidden_word:
     for i in range(len(hearts)):
         if letter not in selected_word:
             hearts[lifes - 1] = skull
-            # hearts.pop()
+            false_trys.append(letter)
             lifes -= 1
             break
 
