@@ -1,5 +1,7 @@
+# IMPORT
 import random
 
+# LIST OF WORDS
 wizarding_world_hangman = [
     "Expelliarmus",
     "Hogwarts",
@@ -23,7 +25,16 @@ wizarding_world_hangman = [
     "Flohpulver"
 ]
 
-# Liste zufällig durchmischen
-random.shuffle(wizarding_world_hangman)
+lifes = 6
 
-print(wizarding_world_hangman)
+# WORD SELECTION
+random_word = random.choice(wizarding_world_hangman)
+selected_word = list(random_word)
+hidden_word = ["_"] * len(selected_word)
+
+
+print(random_word)
+print(len(random_word))
+
+print(*selected_word)
+print(*hidden_word)
