@@ -1,5 +1,6 @@
 # IMPORT
 import random
+from hangman_ascii import stages, logo
 
 # VARIABLES
 wizarding_world_hangman = [
@@ -25,9 +26,13 @@ wizarding_world_hangman = [
     "Flohpulver"
 ]
 
-hearts = ["❤️"] * 11
+hearts = ["❤️"] * 6
 skull = "💀"
 lifes = len(hearts)
+
+# LOGO
+print("Welcome to the Wizarding World Hangman!")
+print(logo)
 
 # WORD SELECTION
 
@@ -56,6 +61,7 @@ while lifes > 0 and "_" in hidden_word:
 # END OF GAME
 
 if lifes == 0:
+    print(*hearts)
     print("\n💀 GAME OVER! 💀") 
     print("Du hast verloren! Das Wort war:", *selected_word)
 else:
