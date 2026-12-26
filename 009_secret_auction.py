@@ -25,11 +25,11 @@ while True:
     name = input("What is your name? ")
     bid = int(input("What is your bid? €"))
     bids[name] = bid
-    # Clear the terminal screen based on OS
-    clear_screen()
     # print("Screen has been cleared!")
 
     rerun = input("Type 'yes' if you want to go again. Otherwise type 'no'.\n").lower()
     if rerun != "yes":
         find_highest_bidder(bids_dict = bids)
         break
+    else:
+        clear_screen()
