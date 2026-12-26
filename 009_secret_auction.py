@@ -25,7 +25,6 @@ while True:
     name = input("What is your name? ")
     bid = int(input("What is your bid? €"))
     bids[name] = bid
-    # print("Screen has been cleared!")
 
     rerun = input("Type 'yes' if you want to go again. Otherwise type 'no'.\n").lower()
     if rerun != "yes":
