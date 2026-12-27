@@ -38,10 +38,21 @@ operations = {
     "/": div,
 }
 
-result = float(0)
-n1 = float(input("What's the first number? "))
-o = input("Pick an operation: +, -, *, /: ")
-n2 = float(input("What's the second number? "))
+resume = True
 
-result = operations[o](n1, n2)
-print(result)
+n1 = float(input("What's the first number? "))
+
+while resume:
+    result = float(0)
+    o = input("Pick an operation: +, -, *, /: ")
+    n2 = float(input("What's the second number? "))
+    result = operations[o](n1, n2)
+    print(result)
+    continue_calculating = input("To continue with the rusult type 'y'. To start a new calculation type 'n'. To exit type 'e': ")
+
+    if continue_calculating == "y":
+        n1 = result
+    elif continue_calculating == "n":
+        n1 = float(input("What's the first number? "))
+    else:
+        resume = False
