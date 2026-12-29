@@ -14,14 +14,8 @@ def blackjack():
         """get random values from cards by providing a list"""
         cards = random.choice(lst_cards)
         lst.append(cards)
-
-    def score(lst):
-        """get the score of the cards"""
-        for i in lst:
-            score += i
-        # score = sum(lst)
-
-    # Initial players hand
+    
+    # Initial player's hand
     players_hand = []
     for i in range(2):
         random_card(players_hand)
@@ -31,26 +25,27 @@ def blackjack():
     for i in range(2):
         random_card(computers_hand)
 
-    computers_first = computers_hand[1]
-    print(f"Your cards: {players_hand}")
-    print(f"Computer's first card: {computers_first}")
+    print(f"Your cards: {players_hand}, current score: {sum(players_hand)}")
+    print(f"Computer's first card: {computers_hand[0]}")
 
-    add_card_to_hand = True
-    add_card = input("Type 'y' to get another card, type 'n' to pass: ")
-
-    while add_card_to_hand:
-        # Ask if player wants another card
+    add_card_to_players_hand = True
+    while add_card_to_players_hand:
+        add_card = input("Type 'y' to get another card, type 'n' to pass: ")
         if add_card == "y":
             random_card(players_hand)
-            print(f"Your cards: {players_hand}")
-            print(score(players_hand))
+            print(f"Your cards: {players_hand}, current score: {sum(players_hand)}")
+            print(f"Computer's first card: {computers_hand[0]}")
         else:
-            add_card_to_hand = False
+            add_card_to_players_hand = False
+            print(f"Your final hand: {players_hand}, final score: {sum(players_hand)}")
 
-
-    print(f"Your cards: {players_hand}")
-    print(score(players_hand))
-    print(f"Computer's cards: {computers_hand}")
-
+    add_card_to_computers_hand = True
+    while add_card_to_computers_hand:
+        if sum(computers_hand) < 16:
+            random_card(computers_hand)
+        else: 
+            add_card_to_computers_hand = False
+            computers_hand
+    print(f"Computer's final hand: {computers_hand}, final score: {sum(computers_hand)}")
+            
 start_game()
-
