@@ -11,10 +11,24 @@ def blackjack():
 
     # Function to pick a random card from list of cards
     def random_card(lst):
-        """get random values from cards by providing a list"""
+        """Get random values from cards by providing a list"""
         cards = random.choice(lst_cards)
         lst.append(cards)
-    
+
+    def final_score(player, computer):
+        """Output for final hands and scores"""
+        print(f"Your final hand: {players_hand}, final score: {sum(players_hand)}")
+        print(f"Computer's final hand: {computers_hand}, final score: {sum(computers_hand)}")
+
+    def final(player, computer):
+        player_score = sum(player)
+        computer_score = sum(computer)
+        if player_score > computer_score and player_score <= 21:
+            print("You win!")
+            final_score(player=players_hand, computer=computers_hand)
+        else:
+            final_score(player=players_hand, computer=computers_hand)
+
     # Initial player's hand
     players_hand = []
     for i in range(2):
@@ -37,7 +51,7 @@ def blackjack():
             print(f"Computer's first card: {computers_hand[0]}")
         else:
             add_card_to_players_hand = False
-            print(f"Your final hand: {players_hand}, final score: {sum(players_hand)}")
+            final(player=players_hand, computer=computers_hand)
 
     add_card_to_computers_hand = True
     while add_card_to_computers_hand:
@@ -46,6 +60,6 @@ def blackjack():
         else: 
             add_card_to_computers_hand = False
             computers_hand
-    print(f"Computer's final hand: {computers_hand}, final score: {sum(computers_hand)}")
+    final(player=players_hand, computer=computers_hand)
             
 start_game()
