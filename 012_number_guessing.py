@@ -20,7 +20,10 @@ print("Welcome to the Number Guessing Game!")
 
 random_number = random.randint(1, 100)
 attempts = 0
+guess = 0
 difficulty = ""
+game_over = False
+
 print("I am thinking of a number between 1 and 100.")
 difficulty = input("Choose a difficulty. Type 'easy' or 'hard': ")
 
@@ -30,8 +33,30 @@ else:
     attempts = 5
 
 # TODO: "You have {attempts} remaining to guess the number."
-# TODO: Input: "Make a guess: " / check the guess
+print(f"You have {attempts} remaining to guess the number.")
+
+while not game_over:
+    
+    # TODO: Input: "Make a guess: " / check the guess
     # If the input equals to the random_number print "You got it! The answer was {random_number}"
     # If the input is lower than random_number print "Too low.", "Guess again.", "You have {attempts} remaining to guess the number."
     # If the input is higher than random_number print "Too High.", "Guess again.", "You have {attempts} remaining to guess the number."
-# TODO: If player runs out of guesses: "You've run out of guesses. Refresh the page to run again."
+
+    guess = int(input(" Make a guess: "))
+
+    if guess != random_number and attempts == 1:
+        print("You've run out of guesses. Refresh the page to run again.")
+        game_over = True
+    elif guess == random_number:
+        print(f"You got it! The answer was {random_number}")
+        game_over = True
+    elif guess < random_number and attempts > 0:
+        print("Too low.") 
+        print("Guess again.")
+        attempts -= 1
+        print(f"You have {attempts} remaining to guess the number.")
+    else:
+        print("Too high.") 
+        print("Guess again.")
+        attempts -= 1
+        print(f"You have {attempts} remaining to guess the number.")
